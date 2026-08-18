@@ -1,0 +1,95 @@
+/* ------------------------------------------------------------------ *
+ * 設計 token
+ *
+ * 顏色分兩組，用途不同不可混用：
+ *   介面色 —— 表面、文字、邊框。深淺兩色各自挑過，不是把亮色調暗。
+ *   資料色 —— 分數與圖表。取自 dataviz 參考調色盤，通過 CVD 與對比檢查。
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* 間距：4 的倍數，只有這幾階，不要臨時插值 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+  --s9: 56px;
+
+  /* 字級：階與階之間差距要看得出來，否則就沒有層次 */
+  --t-display: 30px;
+  --t-h1: 21px;
+  --t-h2: 15px;
+  --t-h3: 14px;
+  --t-body: 14px;
+  --t-sm: 13px;
+  --t-xs: 12px;
+
+  --lh-tight: 1.25;
+  --lh-snug: 1.45;
+  --lh-body: 1.65;
+
+  --w-normal: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+
+  --r-sm: 6px;
+  --r-md: 9px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  --sidebar-w: 232px;
+  --page-max: 1180px;
+
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC",
+    "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+/* ---- 淺色（預設）---- */
+:root {
+  color-scheme: light;
+
+  /* Lionic 品牌標誌用色。原始檔是 #002B6D / #0055A6。 */
+  --logo-ink: #002b6d;
+  --logo-accent: #0055a6;
+
+  --bg: #f6f6f4;           /* 頁面底 —— 暖白，純白太刺眼 */
+  --surface: #ffffff;      /* 卡片 */
+  --surface-2: #f1f1ee;    /* 卡片內的次要區塊 */
+  --surface-hover: #f7f7f5;
+  --sidebar-bg: #ffffff;
+
+  --fg: #16181d;           /* 主要文字 */
+  --fg-2: #494d57;         /* 次要文字 */
+  --fg-3: #797f8b;         /* 說明文字 */
+
+  --line: #e3e3df;         /* 分隔線 */
+  --line-strong: #cfcfca;
+
+  --accent: #2a78d6;
+  --accent-fg: #ffffff;
+  --accent-soft: #e9f0fc;
+  --accent-line: #b9d1f4;
+
+  --good: #0ca30c;
+  --good-soft: #e6f6e6;
+  --warn: #b57500;         /* 淺底上把 warning 壓深，才有足夠對比 */
+  --warn-soft: #fdf3e0;
+  --danger: #d03b3b;
+  --danger-soft: #fceceb;
+
+  /* 分數用色 —— 四個並列類別 */
+  --c-hot: #2a78d6;
+  --c-impact: #eb6834;
+  --c-taiwan: #1baf7a;
+  --c-strategic: #eda100;
+
+  --shadow-1: 0 1px 2px rgba(20, 22, 27, 0.05);
+  --shadow-2: 0 2px 4px rgba(20, 22, 27, 0.05), 0 6px 16px rgba(20, 22, 27, 0.06);
+  --shadow-pop: 0 12px 32px rgba(20, 22, 27, 0.16);
+}
