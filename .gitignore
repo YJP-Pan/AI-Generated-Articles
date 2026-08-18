@@ -5,6 +5,11 @@
 backend/.env
 frontend/.env
 
+# --- 備份檔（含 .env 與資料庫）---
+backup-*.tar.gz
+*.bak
+.env.from-backup
+
 # --- 資料庫（含已產出的文章與情報）---
 *.db
 *.db-journal

@@ -85,6 +85,35 @@ API 走同源的 vite proxy，所以不需要額外設定。
 
 ---
 
+## 搬資料到新主機
+
+`.env`（金鑰）與 `cyber.db`（品牌設定、情報、選題、文章）都不在版控裡，
+所以 `git clone` 之後是全新狀態。要把現有資料帶過去用 `./backup.sh`。
+
+```bash
+# 舊主機
+./backup.sh                      # 產生 backup-YYYYMMDD-HHMMSS.tar.gz
+./backup.sh --no-env             # 只要資料庫，不含金鑰
+
+# 傳到新主機（不要用郵件或聊天軟體 —— 裡面有 API 金鑰）
+scp backup-*.tar.gz user@newhost:~/AI-Generated-Articles/
+
+# 新主機
+./backup.sh restore backup-20260818-183942.tar.gz
+```
+
+**幾個實作重點：**
+
+- 資料庫用 SQLite 的 **backup API 取線上快照**，不是直接 `cp`。
+  伺服器在跑的時候複製檔案可能拿到寫到一半的狀態，快照則保證一致。
+- 備份檔權限是 `600`，且 `backup-*.tar.gz` 已列入 `.gitignore` ——
+  它含 `.env`，絕對不能進版控。
+- 還原時如果新主機已有資料庫，會先問過再覆蓋，並把舊的存成 `cyber.db.bak`。
+- 還原時如果新主機已有 `.env`，**不會覆蓋**，備份裡那份會存成 `.env.from-backup`
+  讓你自己比對 —— 兩台的 CORS、資料庫位址等設定通常不該一樣。
+
+---
+
 ## 部署到另一台主機
 
 `.env` 與資料庫都不在版控裡，所以新機器是全新狀態：0 個來源、0 個渠道、0 個排程、品牌未設定。
