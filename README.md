@@ -85,6 +85,41 @@ API 走同源的 vite proxy，所以不需要額外設定。
 
 ---
 
+## 部署到另一台主機
+
+`.env` 與資料庫都不在版控裡，所以新機器是全新狀態：0 個來源、0 個渠道、0 個排程、品牌未設定。
+
+```bash
+git clone <repo> && cd AI-Generated\ Articles
+
+# 後端
+cd backend
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env          # 填入 AI_PROVIDER 對應的金鑰
+.venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# 前端（另一個終端機）
+cd frontend
+npm install
+npm run dev -- --host         # 或 npm run build 後用任何靜態伺服器託管 dist/
+```
+
+或直接用根目錄的 `./start.sh`，會同時起兩個服務並印出內網網址。
+
+**新機器要做的事：**
+
+1. `backend/.env` 填金鑰 —— **不要從舊機器複製整個 .env 之外的東西**，資料庫要重新開始
+2. 到「設定」頁挑情報來源、加發布渠道、建立「自動找熱門消息」排程
+3. 到「品牌」頁填定位、語氣、目標讀者、內容支柱
+
+正式環境建議把 `DATABASE_URL` 改成 PostgreSQL（`postgresql+psycopg://…`），SQLite 只適合單機。
+
+> 這個 API **沒有身分驗證**。放到公開網路前必須加上驗證與反向代理，
+> 否則任何人都能操作介面並消耗你的 API 額度。
+
+---
+
 ## 沒有 API 金鑰也能跑
 
 沒設 `AI_PROVIDER` 對應的金鑰時會自動退回 **Mock Provider**：
