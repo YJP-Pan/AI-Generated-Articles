@@ -1,5 +1,10 @@
 # 資安內容經營平台
 
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Last commit](https://img.shields.io/github/last-commit/YJP-Pan/AI-Generated-Articles)
+
 給品牌用的資安內容產製系統：從熱門時事找選題、產出有品牌人格的文章、輸出可直接發布的網站 HTML。
 情報收集是選題的**素材來源**，不是產品主體。
 
